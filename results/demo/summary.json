@@ -1,0 +1,14 @@
+{
+  "first": {
+    "auctions": 350,
+    "filled_order_sides": 7579
+  },
+  "last": {
+    "auctions": 350,
+    "filled_order_sides": 7579
+  },
+  "random": {
+    "auctions": 350,
+    "filled_order_sides": 7505
+  }
+}

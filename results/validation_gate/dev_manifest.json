@@ -1,0 +1,120 @@
+{
+  "study": "P1_priority",
+  "evidence": "S",
+  "split": "dev",
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049
+  ],
+  "config": {
+    "study": "P1_priority",
+    "evidence": "S",
+    "steps": 350,
+    "warmup": 50,
+    "adoption": [
+      0,
+      0.5,
+      1
+    ],
+    "dealers": [
+      4,
+      12
+    ],
+    "priority": [
+      "first",
+      "last",
+      "random"
+    ],
+    "dev": [
+      1000,
+      1049
+    ],
+    "validation": [
+      1050,
+      1099
+    ],
+    "locked": [
+      1100,
+      1299
+    ],
+    "bootstrap_seed": 20261229,
+    "bootstrap_draws": 5000,
+    "priority_channel": 61
+  },
+  "commit": "bdaa9d4955bf572accebd6517906a20710bb48c0",
+  "input_hashes": {
+    "configs/p1.json": "7c7f23f349b5144d5470bd13fa4f1730cab6b29f5cf19ae3cb8372cae7164d6a",
+    "studies/P1_priority/DESIGN.md": "e4b14df20d54bc3ccf81c91505e3d6dde9ad4b4f331f11f6ea3102e921081ad7",
+    "scripts/run_priority.py": "a355124a447cdb250a50f38ba2ca00b1ab70bdd75475f3c7efe2e4382c89b697",
+    "src/crowding/__init__.py": "ed037b63041754db25996d354374901cf184d20cba44c769fe95b5865f9fa801",
+    "src/crowding/auction.py": "9c9d7fad2c2d82b4a142f940d028237b0efecbb408054c80581fd51b08d11d8f",
+    "src/crowding/ledger.py": "34b2a1e4c081b2d7cc57fdfb9d00e34cb8075a0dfec905c2e363f5337024b287",
+    "src/crowding/market.py": "dc67132d0b34377ccd678c2a239e8d2761fe70329ded0b0e03d16222dc512b8f",
+    "src/lifecycle/__init__.py": "1f348c594b9506709ae494657b2fe5d746c2b1599999277a14c68b16d9d7fc5e",
+    "src/lifecycle/priority_market.py": "9217e84040ba0014811b237615d3b79258f13b0e72bd367767bb8f36c9439c62",
+    "src/lifecycle/rank.py": "30354600d9b3a4df8bc870a8f55744a580c5106418f27436055b0e9d563b7e3e"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "status": "complete",
+  "paths": 900,
+  "account_rows": 27900,
+  "runtime_seconds": 6.310472249984741,
+  "peak_rss_native": 218316800,
+  "output_hashes": {
+    "summary.csv": "dc52005679f189cffcbc1d2415b85cd4319295d75a8b5e3cb1a5f0ad20b37ef4",
+    "hypotheses.csv": "6605ac11e4e8b6c512dbcf0ee09972a89c21344240881299175cd5da37b2ebed",
+    "seed_metrics.csv": "bd99e32ccd073d80efb1223f664b6b52695d74c9408b75dedf9ed9f167577355",
+    "account_metrics.csv": "2006a5401823afb59d7fb2b946f2f9126174d41b14b5f575faf365ec2e3e2dc7"
+  }
+}

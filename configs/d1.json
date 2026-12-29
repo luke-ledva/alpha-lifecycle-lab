@@ -1,0 +1,1 @@
+{"study":"D1_decay","evidence":"S","steps":350,"warmup":50,"adoption":[0,0.5,1],"phi":[0.2,0.5,0.8,0.95],"delay":[0,1,2,4,8,16],"horizons":[8,16,32],"dev":[2000,2019],"validation":[2020,2039],"locked":[2100,2299],"bootstrap_seed":20261230,"bootstrap_draws":5000}

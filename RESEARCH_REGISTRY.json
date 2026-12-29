@@ -1,0 +1,1 @@
+{"version":1,"studies":[{"id":"P1_priority","status":"registered","evidence":"S","config":"configs/p1.json","design":"studies/P1_priority/DESIGN.md"},{"id":"D1_decay","status":"planned"},{"id":"I1_information","status":"planned"},{"id":"A1_adaptation","status":"planned"},{"id":"S1_stress","status":"optional"}]}

@@ -1,0 +1,1 @@
+{"study":"P1_priority","evidence":"S","steps":350,"warmup":50,"adoption":[0,0.5,1],"dealers":[4,12],"priority":["first","last","random"],"dev":[1000,1049],"validation":[1050,1099],"locked":[1100,1299],"bootstrap_seed":20261229,"bootstrap_draws":5000,"priority_channel":61}

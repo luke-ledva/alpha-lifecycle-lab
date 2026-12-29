@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "alpha-lifecycle-lab"
+version = "0.1.0"
+description = "Endogenous synthetic market laboratory for strategy crowding and liquidity feedback"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==1.26.4", "scipy==1.13.1", "pandas==2.2.3", "matplotlib==3.9.2"]
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "ruff==0.6.9", "mypy==1.11.2", "streamlit==1.39.0", "pyarrow==17.0.0"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+[tool.mypy]
+python_version = "3.12"
+strict = true

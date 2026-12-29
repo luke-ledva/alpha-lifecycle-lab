@@ -10,15 +10,23 @@ A research program connecting information, crowding, execution and adaptive risk
 
 This resolves an important *model-specific* limitation in the earlier [Alpha Crowding Simulator](https://github.com/luke-ledva/alpha-crowding-simulator): the favorable focal effect is strongly contingent on the registered tie policy. It does not show real execution speed causes those returns, nor an actual strategy's profitability. At random rank there is still higher signed execution shortfall. All original results preserved.
 
+## Phase 2: What happens when information ages?
+
+16,800 fresh paired synthetic paths: at full adoption, four-auction stale observations reduced H16 signed markout by 17.69 bp less than at low adoption (95% interval 9.62–25.04). **Modeled focal marked excess remains negative**; shared-noise placebo can itself produce positive markout via endogenous market feedback. Not actual latency or a standalone strategy. [D1 registered results](studies/D1_decay/RESULTS.md) · [research note](reports/D1_RESEARCH_NOTE.md).
+
+![D1 aging study](reports/figures/d1_aging.png)
+
+The A13 order-book comparison uses only 18 previously published aggregate rows and a separate native clock; no raw tape access, no pooled inference.
+
 ## Lifecycle roadmap
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Phase 0 inventory and registration | complete for first milestone | source lineage |
 | Phase 1 Who Captures Crowded Alpha? | complete | S artificial markets |
-| Phase 2 Endogenous decay | planned | S, separate replay evidence if permitted |
+| Phase 2 Endogenous decay | aging study complete; arrival-delay engine deferred | S + separate A13 development aggregates (D) |
 | Phase 3 Information vs execution | planned | S |
-| Phase 4 Shared infrastructure | minimal P1 contracts, remaining adapters planned | evidence-aware |
+| Phase 4 Shared infrastructure | minimal contracts + A13 aggregate adapter; remaining adapters planned | evidence-aware |
 | Phase 5 Adaptive allocation | planned | separate fresh experiments |
 | Phase 6 Multi-asset stress | optional | S |
 
@@ -36,7 +44,7 @@ make demo verify
 make dashboard
 ```
 
-Offline demo independently reconstructs exact price, allocation and account settlement in three synthetic development paths. Archived outputs include all 3,600 seed paths, 111,600 informed-account observations, full registered statistical contrasts, hashes and selected dev traces. The checker uses frozen Git blobs; clone with history, not a ZIP snapshot. A repeat of locked seed simulation is a reproducibility exercise, not new confirmation:
+Offline demo independently reconstructs exact price, allocation and account settlement in three synthetic development paths. Archived outputs include all 3,600 P1 seed paths, 111,600 informed-account observations, 16,800 D1 paths, full registered statistical contrasts, hashes and selected dev traces. The checker uses frozen Git blobs; clone with history, not a ZIP snapshot. A repeat of locked seed simulation is a reproducibility exercise, not new confirmation:
 
 ```bash
 python scripts/run_priority.py --split locked --out data/reproduction

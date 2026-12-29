@@ -1,0 +1,14 @@
+{
+  "0": {
+    "auctions": 350,
+    "filled_order_sides": 6655,
+    "hold16": 403.555280451899,
+    "deadline16": 403.555280451899
+  },
+  "4": {
+    "auctions": 350,
+    "filled_order_sides": 6808,
+    "hold16": 467.6254375568681,
+    "deadline16": 485.1181431461637
+  }
+}

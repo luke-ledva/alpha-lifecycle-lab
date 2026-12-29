@@ -50,4 +50,27 @@ with np.load(ROOT / f"results/demo/{priority}.npz") as f:
     st.write(f"Clearing price: {f['price'][step,0]/100:.2f} synthetic dollars")
     st.dataframe(x)
     st.line_chart(pd.DataFrame({"price": f["price"][:, 0] / 100, "fundamental": f["fundamental"][:, 0] / 100}))
-st.caption("Development fixture, not a locked path. Other lifecycle studies are planned, not integrated results.")
+st.caption("Development fixture, not a locked path. Other study evidence is displayed separately below.")
+
+st.subheader("D1 · Information aging (S)")
+st.caption(
+    "Synthetic stale observations change endogenous price paths. Not simulated arrival delay or actual milliseconds."
+)
+st.image(str(ROOT / "reports/figures/d1_aging.png"))
+st.image(str(ROOT / "reports/figures/d1_persistence.png"))
+st.dataframe(pd.read_csv(ROOT / "results/d1_locked/hypotheses.csv"), hide_index=True)
+decay = pd.read_csv(ROOT / "results/d1_locked/summary.csv")
+phi = st.selectbox("Latent persistence phi", [0.2, 0.5, 0.8, 0.95])
+adopt_d = st.selectbox("D1 adoption", [0.0, 0.5, 1.0])
+q = decay[(~decay.placebo) & (decay.phi == phi) & (decay.adoption == adopt_d)].set_index("delay")
+st.line_chart(q[["hold16", "deadline16"]])
+st.caption("Signed log markout in bp on common 269-decision cohort; fixed deadline shortens exposure.")
+st.dataframe(pd.read_csv(ROOT / "results/d1_locked/half_life.csv"), hide_index=True)
+st.subheader("A13 · Order-book research (D, exploratory recorded BTC/USD replay)")
+st.caption(
+    "Separate clock and markout definition; public development aggregate from 08abe5e, not fresh confirmation. "
+    "Do not pool with synthetic D1."
+)
+a13 = pd.read_csv(ROOT / "results/a13_aggregate/markouts.csv")
+st.line_chart(a13.pivot(index="latency_ms", columns="clock", values="mean_bps"))
+st.dataframe(a13[["clock", "latency_ms", "n", "omitted", "mean_bps", "mean_ci"]], hide_index=True)

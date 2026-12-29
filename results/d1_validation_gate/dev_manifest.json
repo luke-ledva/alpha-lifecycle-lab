@@ -1,0 +1,101 @@
+{
+  "study": "D1_decay",
+  "evidence": "S",
+  "status": "complete",
+  "split": "dev",
+  "seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "config": {
+    "study": "D1_decay",
+    "evidence": "S",
+    "steps": 350,
+    "warmup": 50,
+    "adoption": [
+      0,
+      0.5,
+      1
+    ],
+    "phi": [
+      0.2,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "delay": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "horizons": [
+      8,
+      16,
+      32
+    ],
+    "dev": [
+      2000,
+      2019
+    ],
+    "validation": [
+      2020,
+      2039
+    ],
+    "locked": [
+      2100,
+      2299
+    ],
+    "bootstrap_seed": 20261230,
+    "bootstrap_draws": 5000
+  },
+  "commit": "476181bdee8a8a2777c6ed7ea646507feec23d09",
+  "input_hashes": {
+    "configs/d1.json": "67ffd9ddfc7cc4554ece39e22b2bc4b65270f8a1a1a7eda5e0d5489083ad38b3",
+    "studies/D1_decay/DESIGN.md": "bf31aa74acceda0da17affe65a649b0c9af3603ec54439c23f16024fde3ad920",
+    "scripts/run_decay.py": "54f67c581fe0d64277a9a624bd5ccd5613f00bcc753e8a30950c5d4443ebb093",
+    "src/crowding/__init__.py": "ed037b63041754db25996d354374901cf184d20cba44c769fe95b5865f9fa801",
+    "src/crowding/auction.py": "9c9d7fad2c2d82b4a142f940d028237b0efecbb408054c80581fd51b08d11d8f",
+    "src/crowding/ledger.py": "34b2a1e4c081b2d7cc57fdfb9d00e34cb8075a0dfec905c2e363f5337024b287",
+    "src/crowding/market.py": "dc67132d0b34377ccd678c2a239e8d2761fe70329ded0b0e03d16222dc512b8f",
+    "src/lifecycle/__init__.py": "1f348c594b9506709ae494657b2fe5d746c2b1599999277a14c68b16d9d7fc5e",
+    "src/lifecycle/decay_market.py": "c68720ca43ae3f709e460dbf285850912e20ac801adfadc224564c4f2c356d2d",
+    "src/lifecycle/markout.py": "c95e115ababd6d4e6f37d5b3648f2aba0f1d6b7986d0c67e7237c5fce8be6557",
+    "src/lifecycle/priority_market.py": "9217e84040ba0014811b237615d3b79258f13b0e72bd367767bb8f36c9439c62",
+    "src/lifecycle/rank.py": "30354600d9b3a4df8bc870a8f55744a580c5106418f27436055b0e9d563b7e3e"
+  },
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "paths": 1680,
+  "cells": 84,
+  "runtime_seconds": 18.393201583996415,
+  "peak_rss_native": 194052096,
+  "output_hashes": {
+    "summary.csv": "121aa026157e7e330a8f2de42c9f05080e84852dce9ebe8e908da5043b972864",
+    "hypotheses.csv": "19912f1fa6ced1f122ff5f12ce1e960de8dc20910487a80bc6f89f2988c1721e",
+    "seed_metrics.csv": "57832594335e91b1f9d424e5655508e31705fb1fef9cb4ebf8937e57ad337596",
+    "half_life.csv": "336ed7f98835cf2f2f6bca52852ac84d007f70a457415cdce4710c4066669d07"
+  }
+}

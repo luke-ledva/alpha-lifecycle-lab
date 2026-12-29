@@ -1,0 +1,15 @@
+{
+  "commit": "08abe5efa0c4a7bcec86fd1295310375bb44b99a",
+  "evidence": "D",
+  "native_clock": "receipt-clock milliseconds",
+  "source_paths": [
+    "results/alpha_decay_development/markouts.csv",
+    "results/alpha_decay_development/protocol.json"
+  ],
+  "input_hashes": {
+    "results/alpha_decay_development/markouts.csv": "5561a1f8a63c1b0694896df9671231c36b5fcd6833667bb9bcae516962c2f916",
+    "results/alpha_decay_development/protocol.json": "8620b20f68d721e9da672596c0c6ebd92c0f2daf47e77360933aff67d070ffb1"
+  },
+  "output_sha256": "6ebbdf399e274bee6cf7edf54e30759fdddabdca98f8b86afc44681133566b74",
+  "scope": "previously observed four-hour chronological comparison, descriptive only; no raw data read"
+}

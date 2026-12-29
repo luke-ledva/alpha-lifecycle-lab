@@ -12,7 +12,10 @@
     },
     {
       "id": "D1_decay",
-      "status": "planned"
+      "status": "locked_complete_aging_only",
+      "evidence": "S",
+      "manifest": "results/d1_locked/manifest.json",
+      "report": "studies/D1_decay/RESULTS.md"
     },
     {
       "id": "I1_information",

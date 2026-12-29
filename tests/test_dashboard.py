@@ -11,3 +11,6 @@ def test_dashboard_controls():
     app.selectbox[2].set_value("random").run()
     app.slider[0].set_value(100).run()
     assert not app.exception
+    app.selectbox[3].set_value(0.95).run()
+    app.selectbox[4].set_value(1.0).run()
+    assert not app.exception

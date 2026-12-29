@@ -72,3 +72,15 @@ def test_batch_equivalence():
         np.testing.assert_allclose(a[k][1], b[k][0], equal_nan=True)
     for k in x:
         np.testing.assert_allclose(x[k][1], y[k][0], equal_nan=True)
+
+
+@pytest.mark.parametrize("adoption", [0, 0.5, 1])
+@pytest.mark.parametrize("dealer", [4, 12])
+def test_reference_grid(adoption, dealer):
+    cfg = Scenario("fixture", adoption=adoption, dealer=dealer)
+    a, p = reference(cfg, [1000, 1001], steps=60, warmup=10)
+    b, q, _ = simulate(cfg, [1000, 1001], steps=60, warmup=10)
+    for key in a:
+        np.testing.assert_allclose(a[key], b[key], rtol=0, atol=1e-12, equal_nan=True)
+    for key in p:
+        np.testing.assert_array_equal(p[key], q[key])

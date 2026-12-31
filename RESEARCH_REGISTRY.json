@@ -19,7 +19,13 @@
     },
     {
       "id": "I1_information",
-      "status": "planned"
+      "status": "locked_complete_audited",
+      "evidence": "S",
+      "config": "configs/i1.json",
+      "design": "studies/I1_information/DESIGN.md",
+      "manifest": "results/i1_locked/manifest.json",
+      "corrected_summary_manifest": "results/i1_summary_corrected/manifest.json",
+      "report": "studies/I1_information/RESULTS.md"
     },
     {
       "id": "A1_adaptation",

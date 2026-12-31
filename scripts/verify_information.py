@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.stats import t, ttest_1samp
 
 
-def verify(root):
+def verify(root, corrected):
     meta = json.loads((root / "manifest.json").read_text())
     c = meta["config"]
     assert meta["status"] == "complete" and meta["split"] == "locked"
@@ -25,7 +25,19 @@ def verify(root):
     for name, digest in meta["output_hashes"].items():
         assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
     d = pd.read_csv(root / "seed_metrics.csv")
-    s = pd.read_csv(root / "summary.csv")
+    repair = json.loads((corrected / "manifest.json").read_text())
+    for file, key in (
+        ("manifest.json", "source_manifest_sha256"),
+        ("seed_metrics.csv", "source_seed_sha256"),
+        ("summary.csv", "source_summary_sha256"),
+    ):
+        assert hashlib.sha256((root / file).read_bytes()).hexdigest() == repair[key]
+    assert hashlib.sha256((corrected / "summary.csv").read_bytes()).hexdigest() == repair["output_sha256"]
+    assert (
+        hashlib.sha256(Path("scripts/correct_information_summary.py").read_bytes()).hexdigest()
+        == repair["correction_script_sha256"]
+    )
+    s = pd.read_csv(corrected / "summary.csv")
     f = pd.read_csv(root / "frontier.csv")
     h = pd.read_csv(root / "hypotheses.csv")
     ids = ["noise_scale", "delay", "adoption", "dealer", "priority", "placebo"]
@@ -93,7 +105,7 @@ def verify(root):
         for col in d.columns.difference(ids + ["seed"]):
             x = g[col].to_numpy()
             count = np.isfinite(x).sum()
-            assert row[col + "_n"] == count
+            assert row[col + "_finite_n"] == count
             np.testing.assert_allclose(row[col], np.nanmean(x) if count else np.nan, atol=1e-9, equal_nan=True)
             if col + "_lo" in row and count == n:
                 np.testing.assert_allclose(
@@ -129,4 +141,6 @@ def verify(root):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("results/i1_locked"))
-    verify(ap.parse_args().out)
+    ap.add_argument("--corrected", type=Path, default=Path("results/i1_summary_corrected"))
+    args = ap.parse_args()
+    verify(args.out, args.corrected)

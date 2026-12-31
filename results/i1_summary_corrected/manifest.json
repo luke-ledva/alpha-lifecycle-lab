@@ -1,0 +1,10 @@
+{
+  "study": "I1_information",
+  "status": "schema_correction_only",
+  "source_manifest_sha256": "f8d3f53a759732d56ff089b1e149b707fac936005691522aa2c89a9e0bacb93f",
+  "source_seed_sha256": "28c0feb5883bd0b5310475e57861ac556b255744fabfcba2d4195ef4e6ceb662",
+  "source_summary_sha256": "96b5e33e136f45a94cc1c1b26a7635dda6ce3ddfd9904311c633a3d167db1396",
+  "correction_script_sha256": "75d886cda3243807d0a7ad396d46a890cad152d759782bcc648c0b96206ede13",
+  "output_sha256": "424a2999099871bc264f818ed1df22745dc35dc82f1f20a23a8c48bf5865861c",
+  "paths": 20800
+}

@@ -14,3 +14,10 @@ def test_dashboard_controls():
     app.selectbox[3].set_value(0.95).run()
     app.selectbox[4].set_value(1.0).run()
     assert not app.exception
+    app.selectbox[5].set_value(0.5).run()
+    app.selectbox[6].set_value(12).run()
+    app.selectbox[7].set_value(2.0).run()
+    app.selectbox[8].set_value(4).run()
+    app.selectbox[9].set_value(4).run()
+    app.slider[1].set_value(0).run()
+    assert not app.exception

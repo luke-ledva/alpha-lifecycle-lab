@@ -1,0 +1,17 @@
+{
+  "0": {
+    "auctions": 350,
+    "filled_order_sides": 7394,
+    "pending_messages": 0
+  },
+  "2": {
+    "auctions": 350,
+    "filled_order_sides": 7411,
+    "pending_messages": 2
+  },
+  "4": {
+    "auctions": 350,
+    "filled_order_sides": 7406,
+    "pending_messages": 4
+  }
+}

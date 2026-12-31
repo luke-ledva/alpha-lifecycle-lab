@@ -18,14 +18,22 @@ This resolves an important *model-specific* limitation in the earlier [Alpha Cro
 
 The A13 order-book comparison uses only 18 previously published aggregate rows and a separate native clock; no raw tape access, no pooled inference.
 
+## Phase 3: When does better information lose to faster execution?
+
+**20,800 new paired synthetic paths across 104 conditions.** At full adoption and dealer cap 4, a faster/noisier profile achieved +10.57% marked excess versus −7.33% for the more precise profile delayed by two auctions: a +17.90 percentage-point paired difference (95% CI +16.21 to +19.66). Better decision accuracy did not translate into better economic outcomes in this comparison. The precision-by-delay interaction is inconclusive, and the informed cohort has negative excess under both profiles. No claim about real trading latency or profit.
+
+![Information and delivery frontier](reports/figures/i1_frontier.png)
+
+The new causal order clock preserves original decision limit and size, reserves only at arrival, and accounts separately for carry-in and terminal pending messages. The published frontier has 90 paired nonreference comparisons, with simultaneous model-conditional intervals. [I1 research note](reports/I1_RESEARCH_NOTE.md) · [results](studies/I1_information/RESULTS.md) · [design](studies/I1_information/DESIGN.md) · [audit](AUDIT.md). Original locked artifacts preserved; a two-column finite-count reporting defect was corrected in a separately hashed summary with no simulation rerun.
+
 ## Lifecycle roadmap
 
 | Stage | Status | Evidence |
 |---|---|---|
 | Phase 0 inventory and registration | complete for first milestone | source lineage |
 | Phase 1 Who Captures Crowded Alpha? | complete | S artificial markets |
-| Phase 2 Endogenous decay | aging study complete; arrival-delay engine deferred | S + separate A13 development aggregates (D) |
-| Phase 3 Information vs execution | planned | S |
+| Phase 2 Endogenous decay | aging study complete | S + separate A13 development aggregates (D) |
+| Phase 3 Information vs execution | complete, independently audited | S |
 | Phase 4 Shared infrastructure | minimal contracts + A13 aggregate adapter; remaining adapters planned | evidence-aware |
 | Phase 5 Adaptive allocation | planned | separate fresh experiments |
 | Phase 6 Multi-asset stress | optional | S |
@@ -44,11 +52,15 @@ make demo verify
 make dashboard
 ```
 
-Offline demo independently reconstructs exact price, allocation and account settlement in three synthetic development paths. Archived outputs include all 3,600 P1 seed paths, 111,600 informed-account observations, 16,800 D1 paths, full registered statistical contrasts, hashes and selected dev traces. The checker uses frozen Git blobs; clone with history, not a ZIP snapshot. A repeat of locked seed simulation is a reproducibility exercise, not new confirmation:
+Offline demo independently reconstructs exact price, allocation and account settlement in three synthetic development paths. Archived outputs include all 3,600 P1 seed paths, 111,600 informed-account observations, 16,800 D1 paths, 20,800 I1 paths, full registered statistical contrasts, hashes and selected dev traces. The checker uses frozen Git blobs; clone with history, not a ZIP snapshot. A repeat of locked seed simulation is a reproducibility exercise, not new confirmation:
 
 ```bash
 python scripts/run_priority.py --split locked --out data/reproduction
 python scripts/verify.py --out data/reproduction
+# I1 reproduction: simulation then separately repair summary schema
+PYTHONPATH=src python scripts/run_information.py --split locked --out data/i1_reproduction
+python scripts/correct_information_summary.py --source data/i1_reproduction --out data/i1_reproduction_summary
+python scripts/verify_information.py --out data/i1_reproduction --corrected data/i1_reproduction_summary
 ```
 
 ## Originality and engineering

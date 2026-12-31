@@ -60,3 +60,27 @@ def test_future_and_batch():
     _, other, _ = simulate(cfg, [3000], steps=90, trace=True, delay=0, noise_scale=2, placebo="all")
     np.testing.assert_array_equal(p["truth"], other["truth"])
     np.testing.assert_array_equal(p["fundamental"], other["fundamental"])
+
+
+def test_reservation_stress():
+    from crowding.ledger import Ledger
+
+    # Independent edge inputs: insufficient cash, inventory, bad collars, abstention,
+    # and fully eligible orders; no change to balances until settlement.
+    ledger = Ledger.initialize(1, 1, False)
+    ledger.cash[0, :6] = [15003, 0, 100000, 100000, 100000, 100000]
+    ledger.shares[0, :6] = [0, 3, 2, 4, 0, 4]
+    bids = np.full((1, 60), 10000, dtype=np.int64)
+    asks = bids.copy()
+    bids[0, 2] = 99
+    asks[0, 3] = 1000001
+    buy = np.zeros_like(bids)
+    sell = buy.copy()
+    buy[0, :6] = [5, 0, 2, 0, 0, 0]
+    sell[0, :6] = [0, 5, 0, 4, 0, 2]
+    before = ledger.cash.copy(), ledger.shares.copy()
+    b, a = ledger.reserve(bids, buy, asks, sell)
+    np.testing.assert_array_equal(b[0, :6], [1, 0, 0, 0, 0, 0])
+    np.testing.assert_array_equal(a[0, :6], [0, 3, 0, 0, 0, 2])
+    np.testing.assert_array_equal(ledger.cash, before[0])
+    np.testing.assert_array_equal(ledger.shares, before[1])

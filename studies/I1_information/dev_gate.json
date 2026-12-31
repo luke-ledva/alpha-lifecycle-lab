@@ -1,0 +1,128 @@
+{
+  "study": "I1_information",
+  "evidence": "S",
+  "status": "complete",
+  "split": "dev",
+  "seeds": [
+    3000,
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020,
+    3021,
+    3022,
+    3023,
+    3024,
+    3025,
+    3026,
+    3027,
+    3028,
+    3029,
+    3030,
+    3031,
+    3032,
+    3033,
+    3034,
+    3035,
+    3036,
+    3037,
+    3038,
+    3039,
+    3040,
+    3041,
+    3042,
+    3043,
+    3044,
+    3045,
+    3046,
+    3047,
+    3048,
+    3049
+  ],
+  "config": {
+    "study": "I1_information",
+    "evidence": "S",
+    "steps": 350,
+    "warmup": 50,
+    "noise": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "delay": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "adoption": [
+      0,
+      0.5,
+      1
+    ],
+    "dealers": [
+      4,
+      12
+    ],
+    "dev": [
+      3000,
+      3049
+    ],
+    "validation": [
+      3050,
+      3099
+    ],
+    "locked": [
+      3100,
+      3299
+    ],
+    "bootstrap_seed": 20261231,
+    "bootstrap_draws": 5000,
+    "frontier_family": 90
+  },
+  "commit": "9694c45c555a49856b0d152dd8002c84fb332483",
+  "input_hashes": {
+    "configs/i1.json": "96759540ebc9da7ca6cdbd9c869e3dedfe595bab668bf6821c2a9ce84a5865c0",
+    "studies/I1_information/DESIGN.md": "36243e61a456cb4e30038ed71d9c1455d0ad857703a218a1a4dd1fb586569cb4",
+    "scripts/run_information.py": "9df66be02a1b26ac8cdbc3bedb418338d2480a7441452e7fcf8863b629042091",
+    "src/crowding/__init__.py": "ed037b63041754db25996d354374901cf184d20cba44c769fe95b5865f9fa801",
+    "src/crowding/auction.py": "9c9d7fad2c2d82b4a142f940d028237b0efecbb408054c80581fd51b08d11d8f",
+    "src/crowding/ledger.py": "34b2a1e4c081b2d7cc57fdfb9d00e34cb8075a0dfec905c2e363f5337024b287",
+    "src/crowding/market.py": "dc67132d0b34377ccd678c2a239e8d2761fe70329ded0b0e03d16222dc512b8f",
+    "src/lifecycle/__init__.py": "1f348c594b9506709ae494657b2fe5d746c2b1599999277a14c68b16d9d7fc5e",
+    "src/lifecycle/contracts.py": "37bf7363d41825a76c607cb53705da1b73147c63e82467b2222f8317f72b76e3",
+    "src/lifecycle/decay_market.py": "c68720ca43ae3f709e460dbf285850912e20ac801adfadc224564c4f2c356d2d",
+    "src/lifecycle/information_market.py": "5dca1726868587f89a81f3e7d4be32e3fa22c46a612a0c614e15adacf574aede",
+    "src/lifecycle/markout.py": "c95e115ababd6d4e6f37d5b3648f2aba0f1d6b7986d0c67e7237c5fce8be6557",
+    "src/lifecycle/priority_market.py": "9217e84040ba0014811b237615d3b79258f13b0e72bd367767bb8f36c9439c62",
+    "src/lifecycle/rank.py": "30354600d9b3a4df8bc870a8f55744a580c5106418f27436055b0e9d563b7e3e"
+  },
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "paths": 5200,
+  "cells": 104,
+  "runtime_seconds": 38.85993908299133,
+  "peak_rss_native": 210796544,
+  "output_hashes": {
+    "seed_metrics.csv": "11f2bcbe990076ca0f2a40a3b0901ed704e875792fc27590517ab94f8d9c542b"
+  }
+}

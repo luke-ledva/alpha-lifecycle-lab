@@ -1,0 +1,1 @@
+{"study":"I1_information","evidence":"S","steps":350,"warmup":50,"noise":[0.5,1,1.5,2],"delay":[0,1,2,4],"adoption":[0,0.5,1],"dealers":[4,12],"dev":[3000,3049],"validation":[3050,3099],"locked":[3100,3299],"bootstrap_seed":20261231,"bootstrap_draws":5000,"frontier_family":90}

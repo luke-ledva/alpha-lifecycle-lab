@@ -9,9 +9,9 @@ import struct
 from pathlib import Path
 
 import numpy as np
+from demo import audit_trace
 
 from crowding.market import Scenario
-from demo import audit_trace
 from lifecycle.information_market import simulate
 
 
